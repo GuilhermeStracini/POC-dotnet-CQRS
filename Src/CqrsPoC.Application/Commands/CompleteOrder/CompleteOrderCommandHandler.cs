@@ -12,8 +12,7 @@ public sealed class CompleteOrderCommandHandler(
 {
     public async Task Handle(CompleteOrderCommand request, CancellationToken ct)
     {
-        var order =
-            await repository.GetByIdAsync(request.OrderId, ct)
+        var order = await repository.GetByIdAsync(request.OrderId, ct)
             ?? throw new OrderNotFoundException(request.OrderId);
 
         order.Complete();

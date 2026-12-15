@@ -10,8 +10,7 @@ public sealed class ShipOrderCommandHandler(IOrderRepository repository, IEventP
 {
     public async Task Handle(ShipOrderCommand request, CancellationToken ct)
     {
-        var order =
-            await repository.GetByIdAsync(request.OrderId, ct)
+        var order = await repository.GetByIdAsync(request.OrderId, ct)
             ?? throw new OrderNotFoundException(request.OrderId);
 
         order.Ship();
