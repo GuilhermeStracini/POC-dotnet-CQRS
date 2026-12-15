@@ -12,8 +12,7 @@ public sealed class CancelOrderCommandHandler(
 {
     public async Task Handle(CancelOrderCommand request, CancellationToken ct)
     {
-        var order =
-            await repository.GetByIdAsync(request.OrderId, ct)
+        var order = await repository.GetByIdAsync(request.OrderId, ct)
             ?? throw new OrderNotFoundException(request.OrderId);
 
         order.Cancel(request.Reason);
