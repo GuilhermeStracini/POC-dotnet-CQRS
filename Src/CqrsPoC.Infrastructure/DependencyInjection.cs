@@ -27,8 +27,8 @@ public static class DependencyInjection
         services.AddScoped<IOrderRepository, OrderRepository>();
 
         // ── Messaging (Rebus + RabbitMQ) ──────────────────────────────────────
-        var rabbitMqConnectionString =
-            configuration.GetConnectionString("RabbitMQ") ?? "amqp://guest:guest@localhost:5672";
+        var rabbitMqConnectionString = configuration.GetConnectionString("RabbitMQ")
+            ?? "amqp://guest:guest@localhost:5672";
 
         services.AddRebus(configure =>
             configure

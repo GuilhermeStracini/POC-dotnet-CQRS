@@ -12,8 +12,7 @@ public sealed class ConfirmOrderCommandHandler(
 {
     public async Task Handle(ConfirmOrderCommand request, CancellationToken ct)
     {
-        var order =
-            await repository.GetByIdAsync(request.OrderId, ct)
+        var order = await repository.GetByIdAsync(request.OrderId, ct)
             ?? throw new OrderNotFoundException(request.OrderId);
 
         order.Confirm();
